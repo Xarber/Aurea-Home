@@ -24,7 +24,7 @@ export function usePreviewLauncher(): Launcher {
 export function useNativeLauncher(): Launcher {
   const [snapshot, setSnapshot] = useState<NativeSnapshot>();
   const [error, setError] = useState<string>();
-  const {panel,setPanel,back,close,canGoBack}=usePanelNavigation();
+  const {panel,setPanel,back,close,canGoBack,registerBack,returnFocus}=usePanelNavigation();
   const current = useRef(snapshot);
   const viewHash = useRef('');
   const [page, setPage] = useState(0),
@@ -296,7 +296,7 @@ export function useNativeLauncher(): Launcher {
     start: () => {},
     toggle: () => media('play_pause'),
     next: (delta = 1) => media(delta < 0 ? 'previous' : 'next'),
-    close,back,canGoBack,
+    close,back,canGoBack,registerBack,returnFocus,
     pin,
     remove,
     reset: () => {

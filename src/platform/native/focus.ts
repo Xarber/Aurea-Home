@@ -116,6 +116,10 @@ export const nativeFocus = {
       focusListeners.delete(listener);
     };
   },
+  first(group:string,exclude=''){
+    const all=[...nodes.values()].filter(node=>node.group===group&&node.id!==exclude);
+    return all.sort((a,b)=>(a.box?.y??Infinity)-(b.box?.y??Infinity)||(a.box?.x??0)-(b.box?.x??0))[0]?.id;
+  },
   measureGroup(group: string, done?: () => void) {
     const matching = [...nodes.values()].filter((node) => node.group === group);
     if (!done) {

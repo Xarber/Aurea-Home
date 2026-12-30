@@ -8,7 +8,7 @@ import {neighbor,Direction} from '../model/navigation';
 
 export function focusId(id:string){
  if(Platform.OS!=='web'){nativeFocus.focus(id);return;}
- const element=document.querySelector<HTMLElement>(`[data-nav="${id}"]`);
+ const element=document.querySelector<HTMLElement>(`[data-nav="${CSS.escape(id)}"]`);
  if(!element)return;
  element.focus({preventScroll:true});
  revealFocus(element);
@@ -54,7 +54,7 @@ export function useKeyboard({panel,close,control,page,changePage,menu,play,wake}
    const group=blocking?'modal':`page-${page}`;
    const elements=[...document.querySelectorAll<HTMLElement>(`[data-group="${group}"]`)];
    if(!blocking){elements.unshift(...document.querySelectorAll<HTMLElement>('[data-group="header"]'));if(panel==='music')elements.unshift(...document.querySelectorAll<HTMLElement>('[data-group="modal"]'));}
-   const usable=elements.filter(element=>element.getBoundingClientRect().width>0);
+   const usable=elements.filter(element=>element.tabIndex>=0&&element.getBoundingClientRect().width>0);
    event.preventDefault();event.stopPropagation();
    if(event.key==='Tab'){
     const index=usable.indexOf(active!);

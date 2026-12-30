@@ -301,18 +301,24 @@ function LauncherView({ demo,onTarget,onOpenRemote }: { demo: Launcher;onOpenRem
     }
   }, [demo.ready]);
   useEffect(() => {
-    if (!demo.native) return;
+    if (Platform.OS==='web') return;
     if (demo.panel) {
       if (!modalWasOpen.current) {
         restore.current = nativeFocus.current;
         modalWasOpen.current = true;
       }
       previousPanel.current = demo.panel;
-      const timer = setTimeout(
-        () => nativeFocus.measureGroup('modal',()=>focusId(demo.panel === 'music' ? 'music-play_pause' : 'panel-close')),
-        300,
-      );
-      return () => clearTimeout(timer);
+      let alive=true;
+      const fallback=demo.panel==='music'?'music-play_pause':'panel-close';
+      const frame=requestAnimationFrame(()=>nativeFocus.measureGroup('modal',()=>{
+        if(!alive)return;
+        const id=demo.returnFocus;
+        focusId(id&&nativeFocus.node(id)?.group==='modal'?id:
+          demo.panel==='music'?fallback:nativeFocus.first('modal','panel-close')??fallback);
+      }));
+      // A late measurement only updates geometry. Never steal the user's next key.
+      const settled=setTimeout(()=>nativeFocus.measureGroup('modal'),300);
+      return ()=>{alive=false;cancelAnimationFrame(frame);clearTimeout(settled);};
     }
     if (modalWasOpen.current) {
       modalWasOpen.current = false;
@@ -336,7 +342,13 @@ function LauncherView({ demo,onTarget,onOpenRemote }: { demo: Launcher;onOpenRem
       if (scene) scene.inert = demo.panel !== 'music';
       previousPanel.current = demo.panel;
       const timer = setTimeout(
-        () => focusId(demo.panel === 'music' ? 'music-1' : 'panel-close'),
+        () => {
+          const id=demo.returnFocus;
+          const previous=id&&document.querySelector<HTMLElement>(`[data-group="modal"][data-nav="${CSS.escape(id)}"]`);
+          const first=document.querySelector<HTMLElement>('[data-group="modal"][tabindex="0"]:not([data-nav="panel-close"])');
+          focusId(demo.panel==='music'?(demo.native?'music-play_pause':'music-1'):
+            (previous&&previous.tabIndex>=0?id:first?.dataset.nav)??'panel-close');
+        },
         30,
       );
       return () => clearTimeout(timer);
