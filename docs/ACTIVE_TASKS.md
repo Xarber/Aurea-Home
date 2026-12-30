@@ -1,5 +1,17 @@
 # Aurea development queue
 
+## Resume here · 30 December 2026
+
+**Paused at the owner's request.** On “resume”, fetch the latest `testing` branch first, check for work from other contributors since `e42822f`, and reconcile this ledger before editing. Preserve incoming work and use a separate branch if someone is editing the same files. Read [the project index](INDEX.md), [the Couch TV gap inventory](reports/COUCH_TV_COMPARISON.md#aurea-24-development-candidate) and the entries below. Later evidence supersedes older checklists.
+
+**Goal.** Finish the outstanding queue first. Make the new features usable from a sofa with a D-pad. Refine the existing Apple-inspired interface, responsiveness and motion without a redesign. Preserve the six-slot dock, three page stops, live blur, top-left activities, user settings and the legacy Recovery Home. Custom app artwork remains excluded.
+
+1. **Start with AUREA-022.** In `src/components/NativePanels.tsx`, replace the repeated row builder with the shared components in `src/components/TVSettings.tsx`. Group the long Control Center list into quick actions and short submenus. Separate everyday actions, editing, setup and removal in profiles, accounts, widgets, wallpaper, pairing and smart home. Keep stable focus IDs, accessible full-width editing, visible selection, readable Italian and English values, and Back returning to the invoking row. Keep account and sync actions together.
+2. **Finish the queue.** Recheck AUREA-004–007 and 012–018 against the actual code and comparison. Address remaining media, profile, wallpaper, household, integrations, onboarding and capture gaps. Retest AUREA-020–021 including account overview, automatic Apple TV handset, Home Keep Watching and live keyboard input on paired native devices. Preserve which checks need real hardware or provider access.
+3. **Validate before distribution.** Test the actual panels with isolated sample data, keyboard/D-pad, reduced motion, long labels, scroll edges and Back. Check the focus target when an expanded row disappears. Run source checks and regression tests. Reconcile independent work before any app build under §8. Track build, device testing, promotion and deployment separately under AUREA-019. No package installation or deployment was requested at this checkpoint.
+
+**Saved state.** `e42822f` adds row, icon, scrolling and panel focus infrastructure. TypeScript and diff checks passed locally. The new rows are **not yet wired into native settings** and UI behavior is unverified. `9a74fc9` patched dependencies. Both production dependency audits were clean, 12 focused client tests and 10 server tests passed, and [source quality](https://github.com/Xarber/Aurea-Home/actions/runs/52730688999) passed on that dependency commit. Verify SVG rendering in the next preview. The previous all-platform run below predates both commits. No new application build was started. Physical TV verification was unavailable.
+
 Process oldest actionable requests first. When hardware blocks verification, record the dependency and continue with the next item. Update this ledger on material state changes and retain completed entries. No repository Ideas were pending at the November 15 review.
 
 | Order / ID | Original scope | Priority and dependencies | State and evidence | Next action |
@@ -97,7 +109,7 @@ Base `b7d6a81` on testing. The repository Ideas collection has no pending, appro
 
 | Order / ID | Request and priority | State, dependencies and next action |
 | --- | --- | --- |
-| 22 / AUREA-022 | High · complete the queue, optimize and polish the new UI for TV use | In Progress. Reuse shared rows, reduce root choices, separate read, edit and setup, return focus to the parent item, check long translations, transitions and navigation in the real components. Preserve the six-slot dock, three stops, live blur and Recovery Home. |
-| 23 / AUREA-023 | Critical · remediate dependency audit regressions blocking the queue | In Progress. New npm production advisories in the existing client and signaling locks. Resolve compatible patches, check SVG selection and keyboard transport before integration. |
+| 22 / AUREA-022 | High · complete the queue, optimize and polish the new UI for TV use | In Progress. Shared components saved in `e42822f`. Integrate shared rows, reduce root choices, separate read, edit and setup, return focus to the parent item, check long translations, transitions and navigation in the real components. Preserve the six-slot dock, three stops, live blur and Recovery Home. |
+| 23 / AUREA-023 | Critical · remediate dependency audit regressions blocking the queue | Implemented in `9a74fc9`. Client and signaling audits and focused transport checks passed. Check rendering with the updated SVG dependency in the next preview. |
 
 AUREA-023 is a prerequisite under §42. Group AUREA-004–007, 012–018 and 020–022 by shared screens. Check focused behavior, source, localization, account isolation, CI, and screenshots. Reconcile the remaining comparison and device-only items before the §8 application build gate and AUREA-019 deployment. Keep unverified providers, hardware, signing, channel promotion and production claims separate.
